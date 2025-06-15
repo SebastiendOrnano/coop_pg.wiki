@@ -1,5 +1,3 @@
-# 1. Rights Permissions User privileges
-
 ## 1.1. CRUD permissions
 
 COOP distinguishes several roles for logged-in users:
