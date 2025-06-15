@@ -2,7 +2,7 @@
 
 There are many commercial or open source, no-code applications available
 to meet the most classic needs expected of a web site. But there are
-cases WHERE the database structure is too specific to use one of these
+cases where the database structure is too specific to use one of these
 applications. The website must therefore be built around the database.
 This is the purpose of SQLPage, a major advantage of which is that it is
 a "simple code" application accessible to people whose core business is
@@ -10,7 +10,7 @@ not IT development, but who need to put a specific database online.
 
 Putting a database online is not limited to putting the data itself
 online. It also involves the development of other peripheral functions
-expected of a web site:
+expected of a website:
 
 -   "**admin**" function: website administration, user rights management
     and maintenance,
@@ -155,7 +155,7 @@ The deletion of certain records in a table implies the deletion of
 related records in other tables. In this case, COOP systematically
 displays a warning message before deleting a parent record. A
 "my_table_status" field has been introduced in most tables. This allows
-a record to be archived rather than DELETEd. For tables of type users,
+a record to be archived rather than deleted. For tables of type users,
 members, etc., data anonymization is provided, which can be used WHEN a
 person requests the deletion of their personal data FROM the database.
 
@@ -165,7 +165,7 @@ If a certain consistency is maintained in the naming of tables, columns,
 folders and files, it is possible to create a new module, by a
 succession of copy/paste/rename operations based on the structure of a
 reference module. This doesn\'t mean you don\'t have to do some coding
-if you add or remove columns FROM certain tables, but it does save you a
+if you add or remove columns from certain tables, but it does save you a
 lot of time on the overall coding of the module.
 
 -   the \"author_id\" and \"recipient_id\" fields will be central in the
