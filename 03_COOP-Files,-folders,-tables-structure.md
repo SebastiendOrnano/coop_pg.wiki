@@ -36,7 +36,7 @@ Example:
 
 -   **my_table_archive_display_4.sql** → the file can only be opened by
     a user with administrator rights, it concerns the "my_table"
-    table/module, "archive" means we\'re on columns WHERE the value of
+    table/module, "archive" means we\'re on columns where the value of
     "may_table_status"="archived" and display that the query is either a
     component
 
@@ -51,12 +51,12 @@ forum and debug modules). This is particularly useful WHEN designing a
 website, especially if this is done in collaborative mode.
 
 Consistent file naming facilitates module cloning. Simply perform a
-series of copy/paste/rename operations to create a new module FROM a
+series of copy/paste/rename operations to create a new module from a
 reference module.
 
 ## 1.3 Folder contents
 
-The folder contains a series of files that can be referred to AS the
+The folder contains a series of files that can be referred to as the
 heart of the module, and which are identified by the term "main". For
 example :
 
@@ -70,7 +70,7 @@ example :
 
 -   **my_table_main_form_3.sql**: the form used to create data
 
--   **my_table_main_edit_3.sq**l: the form used to UPDATE data
+-   **my_table_main_edit_3.sq**l: the form used to update data
 
 -   **my_table_main_form_4.sql**: the form used to create data (the
     supervisor may have access to certain additional fields compared to
@@ -78,7 +78,7 @@ example :
     "my_table_status" field, which authorizes a record to be put online
     or archived).
 
--   **my_table_main_edit_4.sql**: the form used to UPDATE data
+-   **my_table_main_edit_4.sql**: the form used to update data
 
 -   **my_table_main_create_0.sql**: data insertion processing in the
     database
@@ -86,7 +86,7 @@ example :
 -   **my_table_main_update_0.sql**: data insertion processing in the
     database
 
--   **my_table_main_delete_0.sql:** processing used to DELETE data FROM
+-   **my_table_main_delete_0.sql:** processing used to delete data from
     the database
 
 Around the \"main\" heart of the folder, depending on the complexity of
@@ -105,11 +105,11 @@ secondary functions:
 
 -   **my_table_csv_0.sql**: processing for csv export of data. We can
     systematically add a 404.sql file in each folder. This is quite
-    useful during development WHERE we can make mistakes on the paths.
-    Some COOP folders contain a lot of files. This results FROM a choice
+    useful during development where we can make mistakes on the paths.
+    Some COOP folders contain a lot of files. This results from a choice
     to apply the principle of one function/functionality per file. A
     more compact application could be achieved by grouping several
-    functions in a single file, but COOP is a learning exercise WHERE
+    functions in a single file, but COOP is a learning exercise where
     readability was preferred to performance.
 
 ## 1.4. File contents 
@@ -147,7 +147,7 @@ secondary functions:
 
 ## 2.1. Naming tables and columns
 
-The decision was made to name the columns AS explicitly AS possible,
+The decision was made to name the columns as explicitly as possible,
 with a reminder of the table name in the column name. This makes writing
 queries more cumbersome, but on the one hand it makes them easier to
 read and on the other hand it avoids ambiguities between tables
@@ -175,7 +175,7 @@ important role in writing paths for navigation FROM one screen to
 another (my_file.sql?table2_id='\|\|\$table2_id)
 
 **Data management columns** are of particular interest in the context of
-a website that will serve AS a data management tool, for example:
+a website that will serve as a data management tool, for example:
 
 -   the "my_table_status" field with the possible values: online, draft,
     archived will allow you to manage the publication of data.
@@ -193,7 +193,7 @@ a website that will serve AS a data management tool, for example:
     the data display.
 
 **Metadata columns** are data that describe the data. We can therefore
-describe who created the data, WHEN it was created, who it is intended
+describe who created the data, when it was created, who it is intended
 for, etc. This can be useful in certain treatments:
 
 -   The \"created_at, updated_at\" fields will allow, for example, to
