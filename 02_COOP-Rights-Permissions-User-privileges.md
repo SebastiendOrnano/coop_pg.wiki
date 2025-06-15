@@ -10,7 +10,7 @@ COOP distinguishes several roles for logged-in users:
 -   **editor:** this role enables users to read, create and edit content
 
 -   **supervisor**: this role allows you to read, create, edit and
-    DELETE content
+    delete content
 
 -   **admin**: this role is mainly dedicated to site management and has
     control over users.
@@ -46,7 +46,7 @@ file name:
     news (same AS above, but with an additional DELETE function).
 
 -   Files with the suffix \_1₁ are files accessible to any logged-in
-    user (e.g. /a_panels/panel_user_1.sql for user profile UPDATEs).
+    user (e.g. /a_panels/panel_user_1.sql for user profile updates).
 
 -   Files with the suffix \_0 are intermediate processing files (INSERT,
     UPDATE, DELETE) without a header.
