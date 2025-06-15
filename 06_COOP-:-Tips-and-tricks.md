@@ -51,7 +51,7 @@ orga_dept table). The principle adapts well to a company with a head
 office and establishments or a school with several classes.
 
 The same principle is applied for managing places. Using a place_spaces
-table allows you to manage situations WHERE an organization has several
+table allows you to manage situations where an organization has several
 places or several rooms in the same building (case of a school), several
 fields on the same sports center. Creating a place in the places table
 (place_id=1, place_name= "my_place") automatically creates a space in
@@ -59,7 +59,7 @@ the spaces table (space_id=1, place_id=1, space_type= "main",
 space_name= "my_place"). The functioning of forums is also based on
 labeling the first message AS "main" the other messages can be qualified
 as "post". The principle used turns out to be quite robust, but it has a
-counter-intuitive dimension WHEN using COOP for an organization that
+counter-intuitive dimension when using COOP for an organization that
 does not have a department or a single place. The footer of the COOP
 website home page is based on a query on orga_id=1, orga_dept_id=1. The
 same goes for the content of the sections of the \"about\" menu which is
@@ -84,20 +84,20 @@ users (see notion of group in the rights and permissions section).
 
 ## 1.3. Choice list. Pattern
 
-The choice lists in the drop-down menus are driven FROM 2 tables under
+The choice lists in the drop-down menus are driven from 2 tables under
 the administrator\'s control. This ensures consistency in the lists and
 the ability to change these lists without having to intervene on the
-files. Similarly, the RegEX rules are driven FROM a table under the
+files. Similarly, the RegEX rules are driven from a table under the
 administrator\'s control. This allows them to be changed if necessary.
 
 ## 1.4. RSS
 
 In the base version of SQLPAGE (without scripts), it is not possible to
-send notifications to an admin or supervisor FROM SQLPage FROM the
+send notifications to an admin or supervisor from SQLPage at the
 creation of a record. The admin must therefore, for example, consult the
 list of pending accounts to unlock the rights of new users. To avoid
 having to consult this list every hour, RSS feeds have been created in
-COOP (folder /a_RSS-feed). The admin can THEN paste the link into his
+COOP (folder /a_RSS-feed). The admin can then paste the link into his
 Thunderbird-type mail client and he will be informed at the rate he has
 set (every hour, once a day, etc.) of a new registration on the site.
 The RSS feed configuration files must be coded by hand, but COOP
@@ -111,11 +111,11 @@ in the admin, supervisor, editor administration panels.
     work group, a building, etc. AS a precaution, a limit of 5 MB has
     been set for the size of documents, but the accumulation of all
     documents can unnecessarily load the server in the long run. WHEN
-    you DELETE a record linked to a document, you DELETE the document
+    you DELETE a record linked to a document, you delete the document
     description metadata but not the file itself. Without a script, it
     is not possible to trigger the deletion of the file at the same time
     AS the deletion of the record. To get around the problem, a
     \"files_to_erase\" table has been provided that stores the URLs of
-    the files to be DELETEd. The admin can THEN periodically purge the
+    the files to be delete. The admin can then periodically purge the
     server of unnecessary files. The procedure has been described, which
     is based on the \"step\" component of SQLPage.
