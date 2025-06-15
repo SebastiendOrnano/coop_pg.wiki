@@ -76,14 +76,14 @@ imagine a sports club with 2 sections: soccer and rugby:
 -   a CRUD "supervisor" permission is assigned to managers, the doctor
     and the financial director.
 
--   The player data table can be designed in 2 ways: either AS a PLAYER
+-   The player data table can be designed in 2 ways: either as a PLAYER
     table with fields: L1_player_sport_data, L2_player_medical_data,
-    L3_player_financial_data or AS a main PLAYER table (player_id,
+    L3_player_financial_data or as a main PLAYER table (player_id,
     player_name) and 3 linked tables:L1_SPORT (player_id, sport_data),
     L2_MEDICAL (player_id, medical_data), L3_FINANCIAL (player_id,
     financial_data).
 
--   We THEN assign L1 permission to sports coaches, L2 to caretakers and
+-   We then assign L1 permission to sports coaches, L2 to caretakers and
     L3 to accountants. This ensures that each manager only sees the data
     relevant to him or her (and avoids everyone having access to
     sensitive medical or financial data).
