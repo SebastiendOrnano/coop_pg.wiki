@@ -1,6 +1,6 @@
-# 4. Rights Permissions User privileges
+# 1. Rights Permissions User privileges
 
-## 4.1. CRUD permissions
+## 1.1. CRUD permissions
 
 COOP distinguishes several roles for logged-in users:
 
@@ -55,7 +55,7 @@ file name:
     logged in (e.g. /var/www/SQLPage/b_about/orga_about.sql for the "Who
     are we?" menu).
 
-## 4.2. Level and Group permissions
+## 1.2. Level and Group permissions
 
 COOP includes the ability to manage 2 other types of permissions:
 
@@ -105,7 +105,7 @@ very wide range of situations.In a company, you can associate each
 department with a group; in a school, you can create combinations
 between classes and levels\...
 
-## 4.3 Module rights distribution principle
+## 1.3 Module rights distribution principle
 
 Rights are distributed by section:
 
