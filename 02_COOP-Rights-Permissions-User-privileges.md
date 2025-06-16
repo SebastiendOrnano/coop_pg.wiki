@@ -41,7 +41,7 @@ file name:
 -   /news_private_display_3.sql: editor file for internal news list
 
 -   /news_private_display_4.sql: supervisor file for listing internal
-    news (same AS above, but with an additional DELETE function).
+    news (same as above, but with an additional DELETE function).
 
 -   Files with the suffix \_1₁ are files accessible to any logged-in
     user (e.g. /a_panels/panel_user_1.sql for user profile updates).
@@ -50,7 +50,7 @@ file name:
     UPDATE, DELETE) without a header.
 
 -   Files without a suffix are files linked to site visitors who are not
-    logged in (e.g. /var/www/SQLPage/b_about/orga_about.sql for the "Who
+    logged in (e.g. /b_about/orga_about.sql for the "Who
     are we?" menu).
 
 ## 1.2. Level and Group permissions
@@ -99,7 +99,7 @@ imagine a sports club with 2 sections: soccer and rugby:
     deletion rights.
 
 The combination of the three types of permissions (CRUD, L, G) covers a
-very wide range of situations.In a company, you can associate each
+very wide range of situations. In a company, you can associate each
 department with a group; in a school, you can create combinations
 between classes and levels\...
 
