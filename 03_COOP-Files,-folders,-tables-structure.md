@@ -4,7 +4,9 @@
 ## 1.1. Naming folders
 
 Folders group together the files of a given module or sub-module (see
-modular approach).
+modular approach). example : 
+
+``/a_panels``
 
 File naming is based on :
 
