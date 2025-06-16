@@ -146,7 +146,9 @@ or buttons/alerts
 `SELECT \'form' AS component;`
 `SELECT \'table' AS component; `
 `SELECT \'list' AS component; `
+
 with  a link to the processing file(s)
+
 `create_0.sql, delete_0.sql`
 
 The processing files (with a suffix 0) have a simpler structure:
@@ -193,7 +195,9 @@ around 4 types of columns:
 **Primary and foreign key columns**: they help maintain the consistency
 of the database but in the management of the website they will play an
 important role in writing paths for navigation from one screen to
-another (`my_file.sql?table2_id='\|\|\$table2_id`)
+another : 
+
+`my_file.sql?table2_id='||$table2_id`
 
 **Data management columns** are of particular interest in the context of
 a website that will serve as a data management tool, for example:
