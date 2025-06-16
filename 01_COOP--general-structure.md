@@ -171,8 +171,3 @@ reference module. This doesn\'t mean you don\'t have to do some coding
 if you add or remove columns from certain tables, but it does save you a
 lot of time on the overall coding of the module.
 
--   the \"author_id\" and \"recipient_id\" fields will be central in the
-    \"chat\" module
-
-
-
