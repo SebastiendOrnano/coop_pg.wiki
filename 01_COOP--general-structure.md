@@ -31,17 +31,20 @@ COOP\'s structure is designed to meet all these functions. The folders
 are logically organized, with functions identified by alphabetical
 suffixes.
 
--   The first group covers non-specific functions
+-   The first group covers admin functions
 
     -   **group A suffix /a\_**: site management admin modules:
         sessions, users, info, rss\...
+
+
+-   The second group covers website and community functions
 
     -   **group B suffix /b\_**: corporate and visitor contact modules
 
     -   **group C suffix /c\_**: community modules: forum, chat,
         wokspaces\...
 
--   and a second group of files specific to COOP whose theme is the
+-   and a third group of files specific to COOP whose theme is the
     management of supported housing rehabilitation projects (interface
     function):
 
