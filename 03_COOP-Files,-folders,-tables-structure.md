@@ -4,16 +4,18 @@
 ## 1.1. Naming folders
 
 Folders group together the files of a given module or sub-module (see
-modular approach). example : 
+modular approach). 
 
-``/a_panels``
+Folder naming is based on :
 
-File naming is based on :
-
--   a suffix to identify the user\'s profile without having to open the
-    file (see CRUD permissions)
+-   a prefix that refers to the section to which the file belongs (see
+    COOP general structure).
 
 -   a reminder of the table name
+
+ example : 
+
+``/a_panels``
 
 ## 1.2. File naming
 
@@ -23,26 +25,25 @@ File naming is based on :
 
 -   a term that evokes the module component: main, archive, doc\....,
 
--   a term that evokes the sql query or SQLPage component,
+-   a term that evokes the sql query or SQLPage component : EDIT, FORM...
 
--   a prefix that refers to the section to which the file belongs (see
-    COOP general structure).
+-   a suffix that refers to the user rights : _3 or _4
 
 Example:
 
--   **my_table_main_display_4.sql** → the file can only be opened by a
+-  `` **my_table_main_display_4.sql**`` → the file can only be opened by a
     user with supervisor rights, it concerns the "my_table"
     table/module, "main" means that we\'re on the module\'s central
     processing and display that the query is either a table or list
     component,
 
--   **my_table_archive_display_4.sql** → the file can only be opened by
+-   *``*my_table_archive_display_4.sql**`` → the file can only be opened by
     a user with administrator rights, it concerns the "my_table"
     table/module, "archive" means we\'re on columns where the value of
     "may_table_status"="archived" and display that the query is either a
     component
 
--   **my_table_main_create_0.sql** → the file is a processing file,
+-   ``**my_table_main_create_0.sql**`` → the file is a processing file,
     without a header, with a CREATE request. it concerns the "my_table"
     table/module.
 
