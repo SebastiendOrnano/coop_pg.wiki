@@ -50,7 +50,7 @@ Example:
 This leads to rather cumbersome file path names, but makes for intuitive
 reading (no need to open the file to find out its contents and role) and
 avoids possible confusion between modules that are almost twins (e.g.
-forum and debug modules). This is particularly useful WHEN designing a
+forum and debug modules). This is particularly useful when designing a
 website, especially if this is done in collaborative mode.
 
 Consistent file naming facilitates module cloning. Simply perform a
@@ -120,21 +120,29 @@ secondary functions:
 The standard files have a typical structure:
 
 -   a header with a filter on the user permission level
+ 
 `SELECT \'dynamic\' AS component, sqlpage.run_sql(\'a_shells/shell_5.sql\' AS properties;`
 
 -   (optional) the declaration of some variables 
+ 
 `SET my_variable =\...`
 
 -   a navigation path: 
-`SELECT \'breadcrumb\' AS component;` 
+ 
+`SELECT \'breadcrumb\' AS component;`
+ 
  or a  management panel 
+
 `SELECT \'datagrid\' AS component;`
-or
-buttons/alerts 
-`SELECT \'button' AS component; `
+
+or buttons/alerts 
+
+`SELECT \'button' AS component; 
+`
 `SELECT \'alert'  AS component; `
 
 -   the main component: 
+
 `SELECT \'form' AS component;`
 `SELECT \'table' AS component; `
 `SELECT \'list' AS component; `
