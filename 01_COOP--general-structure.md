@@ -91,7 +91,7 @@ website (group A, B, C), simply:
 
 ## 2.1. General principle
 
-A module is defined AS all the elements required to create a particular
+A module is defined as all the elements required to create a particular
 functionality. Each component A, B, C, D, E corresponds to a coherent
 set of modules.
 
@@ -159,8 +159,8 @@ related records in other tables. In this case, COOP systematically
 displays a warning message before deleting a parent record. A
 "my_table_status" field has been introduced in most tables. This allows
 a record to be archived rather than deleted. For tables of type users,
-members, etc., data anonymization is provided, which can be used WHEN a
-person requests the deletion of their personal data FROM the database.
+members, etc., data anonymization is provided, which can be used when a
+person requests the deletion of their personal data from the database.
 
 ## 2.5. Cloning modules
 
