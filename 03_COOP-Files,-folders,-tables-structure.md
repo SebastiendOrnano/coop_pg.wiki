@@ -119,32 +119,42 @@ secondary functions:
 
 The standard files have a typical structure:
 
--   a header with a filter on the user permission level (SELECT
-    \'dynamic\' AS component, sqlpage.run_sql(\'a_shells/shell_5.sql\')
-    AS properties;)
+-   a header with a filter on the user permission level
+`SELECT \'dynamic\' AS component, sqlpage.run_sql(\'a_shells/shell_5.sql\' AS properties;`
 
--   (optional) the declaration of some variables (SET my_variable =\...)
+-   (optional) the declaration of some variables 
+`SET my_variable =\...`
 
--   a navigation path: (SELECT \'breadcrumb\' AS component; ) or a
-    management panel (SELECT \'datagrid\' AS component;) or
-    buttons/alerts (SELECT \'button' AS component; ), (SELECT \'alert'
-    AS component; ),
+-   a navigation path: 
+`SELECT \'breadcrumb\' AS component;` 
+ or a  management panel 
+`SELECT \'datagrid\' AS component;`
+or
+buttons/alerts 
+`SELECT \'button' AS component; `
+`SELECT \'alert'  AS component; `
 
--   the main component: (SELECT \'form' AS component; ), : (SELECT
-    \'table' AS component; ) : (SELECT \'list' AS component; ) \...with
-    a link to the processing file(s) (create_0.sql, DELETE_0.sql\...)
+-   the main component: 
+`SELECT \'form' AS component;`
+`SELECT \'table' AS component; `
+`SELECT \'list' AS component; `
+with  a link to the processing file(s)
+`create_0.sql, delete_0.sql`
 
 The processing files (with a suffix 0) have a simpler structure:
 
 -   no header
 
--   (optional) the declaration of some variables (SET my_variable =...)
+-   (optional) the declaration of some variables 
+`SET my_variable =...`
 
--   a SQL query: INSERT, UPDATE, DELETE
+-   a SQL query: 
+`INSERT, UPDATE, DELETE`
 
--   a return (SELECT \'redirect\' AS component,) In processing files,
-    field lists are often written with one field/one line; this makes
-    reading and correction easier).
+-   a return 
+`SELECT \'redirect\' AS component ;`
+
+In processing files, field lists are often written with one field/one line; this makes reading and correction easier).
 
 # 2. Table structures
 
@@ -154,9 +164,9 @@ The decision was made to name the columns as explicitly as possible,
 with a reminder of the table name in the column name. This makes writing
 queries more cumbersome, but on the one hand it makes them easier to
 read and on the other hand it avoids ambiguities between tables
-(example: user_first_name cannot be confused with member_first_name) or
+(example: `user_first_name` cannot be confused with `member_first_name`) or
 confusion between the name of a column and reserved terms (example:
-user_role cannot be confused with the reserved term role).
+user_role cannot be confused with the reserved term `role`).
 
 ## 2.2. Table structures
 
@@ -175,7 +185,7 @@ around 4 types of columns:
 **Primary and foreign key columns**: they help maintain the consistency
 of the database but in the management of the website they will play an
 important role in writing paths for navigation from one screen to
-another (my_file.sql?table2_id='\|\|\$table2_id)
+another (`my_file.sql?table2_id='\|\|\$table2_id`)
 
 **Data management columns** are of particular interest in the context of
 a website that will serve as a data management tool, for example:
