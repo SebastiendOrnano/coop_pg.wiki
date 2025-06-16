@@ -31,7 +31,7 @@ File naming is based on :
 
 Example:
 
--  `` **my_table_main_display_4.sql**`` → the file can only be opened by a
+-  **``my_table_main_display_4.sql``** → the file can only be opened by a
     user with supervisor rights, it concerns the "my_table"
     table/module, "main" means that we\'re on the module\'s central
     processing and display that the query is either a table or list
