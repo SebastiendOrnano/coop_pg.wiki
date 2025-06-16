@@ -31,19 +31,19 @@ File naming is based on :
 
 Example:
 
--  **``my_table_main_display_4.sql``** → the file can only be opened by a
+-  ``my_table_main_display_4.sql`` → the file can only be opened by a
     user with supervisor rights, it concerns the "my_table"
     table/module, "main" means that we\'re on the module\'s central
     processing and display that the query is either a table or list
     component,
 
--   *``*my_table_archive_display_4.sql**`` → the file can only be opened by
+-   ``my_table_archive_display_4.sql`` → the file can only be opened by
     a user with administrator rights, it concerns the "my_table"
     table/module, "archive" means we\'re on columns where the value of
     "may_table_status"="archived" and display that the query is either a
     component
 
--   ``**my_table_main_create_0.sql**`` → the file is a processing file,
+-   ``my_table_main_create_0.sql`` → the file is a processing file,
     without a header, with a CREATE request. it concerns the "my_table"
     table/module.
 
@@ -63,50 +63,50 @@ The folder contains a series of files that can be referred to as the
 heart of the module, and which are identified by the term "main". For
 example :
 
--   **my_table_main_display_4.sql**: the list or table used to display
+-   `my_table_main_display_4.sql`: the list or table used to display
     table data (the 4 indicates that this file can only be opened by a
     supervisor with DELETE permission).
 
--   **my_table_main_display_3.sql**: the list or table used to display
+-   `my_table_main_display_3.sql`: the list or table used to display
     table data (the 4 indicates that this file can only be opened by an
     editor with read, create and modify permissions)
 
--   **my_table_main_form_3.sql**: the form used to create data
+-   `my_table_main_form_3.sql`: the form used to create data
 
--   **my_table_main_edit_3.sq**l: the form used to update data
+-   `my_table_main_edit_3.sql`: the form used to update data
 
--   **my_table_main_form_4.sql**: the form used to create data (the
+-  ` my_table_main_form_4.sql`: the form used to create data (the
     supervisor may have access to certain additional fields compared to
     the editor. For example, the supervisor controls the
     "my_table_status" field, which authorizes a record to be put online
     or archived).
 
--   **my_table_main_edit_4.sql**: the form used to update data
+-   `my_table_main_edit_4.sql`: the form used to update data
 
--   **my_table_main_create_0.sql**: data insertion processing in the
+-   `my_table_main_create_0.sql`: data insertion processing in the
     database
 
--   **my_table_main_update_0.sql**: data insertion processing in the
+-   `my_table_main_update_0.sql`: data insertion processing in the
     database
 
--   **my_table_main_delete_0.sql:** processing used to delete data from
+-   `my_table_main_delete_0.sql`: processing used to delete data from
     the database
 
 Around the \"main\" heart of the folder, depending on the complexity of
 the module, we create with the same logic the files linked to the
 secondary functions:
 
--   **my_table_doc_display_4.sql**: if the main function of the module
+-   `my_table_doc_display_4.sql`: if the main function of the module
     is the description of a company, the \"doc\" files concern the
     processing of documents associated with each company We can also
     have files for specific functionalities:
 
--   **my_table_archive_display_4.sql:** visualization of archived data
+-   `my_table_archive_display_4.sql`: visualization of archived data
 
--   **my_table_anonym_0.sql**: processing to anonymize data (to avoid
+-   `my_table_anonym_0.sql`: processing to anonymize data (to avoid
     deleting data in tables with foreign key constraints)
 
--   **my_table_csv_0.sql**: processing for csv export of data. We can
+-   `my_table_csv_0.sql`: processing for csv export of data. We can
     systematically add a 404.sql file in each folder. This is quite
     useful during development where we can make mistakes on the paths.
     Some COOP folders contain a lot of files. This results from a choice
@@ -117,7 +117,7 @@ secondary functions:
 
 ## 1.4. File contents 
 
-1.  The files have a typical structure:
+The standard files have a typical structure:
 
 -   a header with a filter on the user permission level (SELECT
     \'dynamic\' AS component, sqlpage.run_sql(\'a_shells/shell_5.sql\')
@@ -134,7 +134,7 @@ secondary functions:
     \'table' AS component; ) : (SELECT \'list' AS component; ) \...with
     a link to the processing file(s) (create_0.sql, DELETE_0.sql\...)
 
-1.  Processing files with a suffix ₀ have a simpler structure:
+The processing files (with a suffix 0) have a simpler structure:
 
 -   no header
 
@@ -160,7 +160,7 @@ user_role cannot be confused with the reserved term role).
 
 ## 2.2. Table structures
 
-If the objective is to publish data AS part of a website, the structure
+If the objective is to publish data as part of a website, the structure
 of the tables must be adapted to this objective. The tables are built
 around 4 types of columns:
 
@@ -174,7 +174,7 @@ around 4 types of columns:
 
 **Primary and foreign key columns**: they help maintain the consistency
 of the database but in the management of the website they will play an
-important role in writing paths for navigation FROM one screen to
+important role in writing paths for navigation from one screen to
 another (my_file.sql?table2_id='\|\|\$table2_id)
 
 **Data management columns** are of particular interest in the context of
