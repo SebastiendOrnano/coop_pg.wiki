@@ -8,14 +8,15 @@ structure of the tables with the use of columns specifically created to
 facilitate data management and query construction. The following tips
 and tricks are not necessarily completely orthodox and sometimes involve
 \"tinkering\".
-## 1.1. orga/orga_dept, place/place_space, building/building_room
+
+## 1.1.  Elements and sub-element (_orga/orga_dept, place/place_space, building/building_room_)
 
 The \"corporate\" section of COOP (section B) describes the structure
 that is responsible for publishing the website. In COOP, it has been
-planned that this structure can have \"departments\". If we take the
+planned that any organisations (table `orga`) can have \"departments\" (table `orga_dept`). If we take the
 example of a sports club, it could have a football section and a rugby
-section. Intuitively we could organize the link between the orga and
-orga_dept tables:
+section. Intuitively we could organize the link between the `orga` and
+`orga_dept` tables:
 
 -   the club → orga_id=1
 
@@ -29,21 +30,21 @@ not organized with sections (should the players be attached to the club
 or to the section?\...). This requires queries on the orga table and on
 the orga_dept table. There are several ways to get around the problem.
 In COOP, the principle adopted is to systematically create a fictitious
-department, labeled \"main\":
+department, with a rank \"main\":
 
 -   the club → orga_id=1, orga_name= \"sporting club\"
 
--   the \"main\" section → orga_id=1, orga_dept=1, dept_type= \"main\",
+-   the \"main\" section → orga_id=1, orga_dept=1, dept_rank= \"main\",
     dept_name = \"sporting club\"
 
--   the football section → orga_id=1, orga_dept=2, dept_type= \"dept\",
+-   the football section → orga_id=1, orga_dept=2, dept_rank= \"dept\",
     dept_name= \"foot\"
 
--   the rugby section → orga_id=1, orga_dept=3, dept_type= \"dept\",
+-   the rugby section → orga_id=1, orga_dept=3, dept_rank= \"dept\",
     dept_name= \"rugby\"
 
 All queries will therefore target the department level. The creation of
-a \"main\" department will facilitate and clarify processes such AS the
+a \"main\" department will facilitate and clarify processes such as the
 attachment of players to their sports section and club management
 employees to the \"main\" section (this avoids having to manage the
 attachment of certain employees to the orga table and others to the
@@ -51,22 +52,24 @@ orga_dept table). The principle adapts well to a company with a head
 office and establishments or a school with several classes.
 
 The same principle is applied for managing places. Using a place_spaces
-table allows you to manage situations where an organization has several
+table allows you to manage situations where an organisation has several
 places or several rooms in the same building (case of a school), several
 fields on the same sports center. Creating a place in the places table
 (place_id=1, place_name= "my_place") automatically creates a space in
-the spaces table (space_id=1, place_id=1, space_type= "main",
+the spaces table (space_id=1, place_id=1, space_rank= "main",
 space_name= "my_place"). The functioning of forums is also based on
 labeling the first message AS "main" the other messages can be qualified
 as "post". The principle used turns out to be quite robust, but it has a
-counter-intuitive dimension when using COOP for an organization that
+counter-intuitive dimension when using COOP for an organisation that
 does not have a department or a single place. The footer of the COOP
-website home page is based on a query on orga_id=1, orga_dept_id=1. The
+website home page is based on a query on  orga_dept_id="2". The
 same goes for the content of the sections of the \"about\" menu which is
 based on the \"info_sections\" table. The principle allows us to
 consider making the \"about\" menu more sophisticated, for example, to
 present the profile of the players in each section or the students in
 each class.
+
+The "main" trick is also used when a new project is created : a workpckage "main" is created. This workpackage will have the duration of the whole project and can be used for the follow up of fixed costs or the participation of the architects or consultants.
 
 ## 1.2. Forum, debug, chat
 
@@ -107,15 +110,9 @@ in the admin, supervisor, editor administration panels.
 
 ## 1.5 Purging document and image files 
 
-1.  In COOP, it is possible to attach documents to an organization, a
-    work group, a building, etc. AS a precaution, a limit of 5 MB has
+In COOP, it is possible to attach documents to an organisation, a
+    work group, a building, etc. As a precaution, a limit of 5 MB has
     been set for the size of documents, but the accumulation of all
-    documents can unnecessarily load the server in the long run. WHEN
-    you DELETE a record linked to a document, you delete the document
-    description metadata but not the file itself. Without a script, it
-    is not possible to trigger the deletion of the file at the same time
-    AS the deletion of the record. To get around the problem, a
-    \"files_to_erase\" table has been provided that stores the URLs of
-    the files to be delete. The admin can then periodically purge the
-    server of unnecessary files. The procedure has been described, which
-    is based on the \"step\" component of SQLPage.
+    documents can unnecessarily load the server in the long run.
+
+The procedure to purge  a linux like server from orphan files has been described as a process with the \"step\" component of SQLPage in the admin dasboard.
