@@ -18,15 +18,16 @@ Installing COOP is straightforward:
 ` "database_url": "postgres://coop:CoopPassword@localhost:5432/coop",`
 
 
-- to display the correct info about your organisation, you need to set up the `orga_dept_id` in the `/var/www/coop/a_shells/shell_core.sql`. By default, the `orga_dept_id` is set on '2' but if you have made some change in the orga_dept table it can be the good value.
+- to display the correct info about your organisation, you need to set up the `orga_dept_id` in 
 
-`SET orga_footer = `
-`(SELECT CONCAT(orga_dept_name,' / SIRET: ',orga_dept_no_siret,' / Tél.: ',orga_dept_contact_phone,' / Mail: ',orga_dept_contact_mail)`
-`FROM orga_dept WHERE orga_dept_id = '2');`
+> $orga_footer
 
-`SET orga_dept_name = (SELECT orga_dept_name FROM orga_dept WHERE orga_dept_id = '2');`
+> $orga_dept_name
 
-`SET logo = (SELECT orga_dept_logo_url FROM orga_dept WHERE orga_dept_id = '2');`
+> logo
+
+in  `/var/www/coop/a_shells/shell_core.sql`. By default, the `orga_dept_id` is set on '2' but if you have made some change in the orga_dept table it can be the good value.
+
 
 
 -   set up write permissions on the sub-folders with an "x\_" prefix (these
