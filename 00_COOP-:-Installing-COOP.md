@@ -14,15 +14,20 @@ Installing COOP is straightforward:
 
 -   modify the json file located at /var/www/coop/sqlpage/sqlpage.json to setup the password in
 
-- 
+
+` "database_url": "postgres://coop:CoopPassword@localhost:5432/coop",`
+
+
+- to display the correct info about your organisation, you need to set up the orga_dept_id in the `/var/www/coop/a_shells/shell_core.sql`
+
 `SET orga_footer = `
 `(SELECT CONCAT(orga_dept_name,' / SIRET: ',orga_dept_no_siret,' / Tél.: ',orga_dept_contact_phone,' / Mail: ',orga_dept_contact_mail)`
 `FROM orga_dept WHERE orga_dept_id = '2');`
+
 `SET orga_dept_name = (SELECT orga_dept_name FROM orga_dept WHERE orga_dept_id = '2');`
+
 `SET logo = (SELECT orga_dept_logo_url FROM orga_dept WHERE orga_dept_id = '2');`
 
-
-` "database_url": "postgres://coop:CoopPassword@localhost:5432/coop",`
 
 -   set up write permissions on the sub-folders with an "x\_" prefix (these
     are used to download documents or images)
