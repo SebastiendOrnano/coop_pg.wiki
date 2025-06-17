@@ -14,19 +14,26 @@ Installing COOP is straightforward:
 
 -   modify the json file located at /var/www/coop/sqlpage/sqlpage.json to setup the password in
 
+- 
+`SET orga_footer = `
+`(SELECT CONCAT(orga_dept_name,' / SIRET: ',orga_dept_no_siret,' / Tél.: ',orga_dept_contact_phone,' / Mail: ',orga_dept_contact_mail)`
+`FROM orga_dept WHERE orga_dept_id = '2');`
+`SET orga_dept_name = (SELECT orga_dept_name FROM orga_dept WHERE orga_dept_id = '2');`
+`SET logo = (SELECT orga_dept_logo_url FROM orga_dept WHERE orga_dept_id = '2');`
+
 
 ` "database_url": "postgres://coop:CoopPassword@localhost:5432/coop",`
 
 -   set up write permissions on the sub-folders with an "x\_" prefix (these
     are used to download documents or images)
 
--   in the terminal, go to the COOP folder: /var/www/coop
+-   in the terminal, go to the COOP folder:` /var/www/coop`
 
--   in the terminal, launch SQLPage: /var/www/coop/sqlpage/sqlpage.bin
+-   in the terminal, launch SQLPage: `/var/www/coop/sqlpage/sqlpage.bin`
 
 -   *you can create a sevice to launch sqlpage when starting you computer [see the post](https://github.com/sqlpage/SQLPage/discussions/603)*
 
--   in your browser, go to: http://localhost:8080/
+-   in your browser, go to: `http://localhost:8080/`
 
 # 2. Start the tour.
 
