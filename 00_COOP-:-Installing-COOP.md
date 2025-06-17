@@ -21,9 +21,7 @@ Installing COOP is straightforward:
 - to display the correct info about your organisation, you need to set up the `orga_dept_id` in 
 
 > $orga_footer
-
 > $orga_dept_name
-
 > logo
 
 in  `/var/www/coop/a_shells/shell_core.sql`. By default, the `orga_dept_id` is set on '2' but if you have made some change in the orga_dept table it can be the good value.
