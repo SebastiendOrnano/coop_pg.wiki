@@ -76,25 +76,22 @@ imagine a sports club with 2 sections: soccer and rugby:
 -   a CRUD "supervisor" permission is assigned to managers, the doctor
     and the financial director.
 
--   The player data table can be designed in 2 ways: either as a PLAYER
-    table with fields: L1_player_sport_data, L2_player_medical_data,
-    L3_player_financial_data or as a main PLAYER table (player_id,
-    player_name) and 3 linked tables:L1_SPORT (player_id, sport_data),
-    L2_MEDICAL (player_id, medical_data), L3_FINANCIAL (player_id,
-    financial_data).
+The player data table can be designed in 2 ways either: 
+ as a PLAYER t* * able with fields: L1_player_sport_data, L2_player_medical_data,     L3_player_financial_data or
+* *  as a main PLAYER table (player_id,     player_name) and 3 linked tables:L1_SPORT (player_id, sport_data), L2_MEDICAL (player_id, medical_data), L3_FINANCIAL (player_id,     financial_data).
 
--   We then assign L1 permission to sports coaches, L2 to caretakers and
+We then assign L1 permission to sports coaches, L2 to caretakers and
     L3 to accountants. This ensures that each manager only sees the data
     relevant to him or her (and avoids everyone having access to
     sensitive medical or financial data).
 
--   In addition, you can insert a "group" field in each table, with the
+In addition, you can insert a "group" field in each table, with the
     value G1 for soccer and G2 for rugby. A G1 coach will only be able
     to consult and edit level 1 data (sports data) for soccer players.
     CREATE queries can also be set up, so that a record created by a G1
     coach will automatically take the value G1.
 
--   For managers, we can keep the L filter (medical data is only visible
+ For managers, we can keep the L filter (medical data is only visible
     to a doctor), but give them access to all players, with data
     deletion rights.
 
