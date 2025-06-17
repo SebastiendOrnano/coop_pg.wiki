@@ -2,16 +2,13 @@
 
 ## 1.1. \"Corporate website\"
 
-The website is designed for dynamic management of all elements from tables. The only hardcoded info to set up when installing COOP is the orga_dept_id inthe 
+The website is designed for dynamic management of all elements from tables. The only hardcoded info to set up when installing COOP is the  `orga_dept_id` in `$orga_footer, $orga_dept_name, $logo` in  `/var/www/coop/a_shells/shell_core.sql`. By default, the `orga_dept_id` is set on '2' but if you have made some changes in the `orga_dept` table it can be the good value. You may have to do the same adjustments in the files of the folder `/var/www/coop/b_about`.
 
-The info_sections table is used to populate the various sections: T&Cs,
+
+The info_sections table in is used to populate the various sections: T&Cs,
 T&Cs, legal notices Administrative information, team composition, etc.
-are linked to an organization. The only initial setting is to correctly
-set the identifier of this organization. By default, the setting is
-orga_id = 1 and orga_dept_id = 1. Since the description of organizations
-is at 2 levels (orga and orga_dept), it would be possible, if necessary,
-to present several departments of the same company (or several teams of
-a sports club, or several classes of a school).
+are linked to an organization. You can access to this table when logged as admin. The link is in the admin dashboard "INF SITE".
+
 
 The management of the members of the organization allows basic
 management of the members of an association. Similarly, the event module
