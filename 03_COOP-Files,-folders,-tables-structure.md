@@ -1,7 +1,7 @@
 
 # 1. Folders and files
 
-## 1.1. Naming folders
+## 1.1. Folders naming
 
 Folders group together the files of a given module or sub-module (see
 modular approach). 
