@@ -2,7 +2,7 @@
 
 ## 1.1. \"Corporate website\"
 
-The site is designed for dynamic management of all elements.
+The website is designed for dynamic management of all elements from tables. The only hardcoded info to set up when installing COOP is the orga_dept_id inthe 
 
 The info_sections table is used to populate the various sections: T&Cs,
 T&Cs, legal notices Administrative information, team composition, etc.
