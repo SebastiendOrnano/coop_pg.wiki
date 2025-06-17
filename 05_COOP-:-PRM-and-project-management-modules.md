@@ -54,12 +54,12 @@ supporting individuals in this type of approach.
 
 ## 2.2 Project module: functionalities
 
-### 2.2.1. Project management
+### 2.2.1. Project management dashboard
 
 Project data can be tracked at the level of the entire project, or at
-the level of each workpackage. Users with supervisor rights can view :
+the level of each workpackage. Users with supervisor rights can view through a datagrid dasboard :
 
--   timeline planning (planning and actual)
+-   timeline planning (planning and actual) with Gantt charts
 
 -   expenses incurred, with details by expense type and schedule
 
@@ -74,7 +74,7 @@ the level of each workpackage. Users with supervisor rights can view :
 
 -   photos of buildings and rooms.
 
-### 2.2.2. Project management
+### 2.2.2. Project management tools
 
 All logged-in users with supervisor or editor rights can :
 
