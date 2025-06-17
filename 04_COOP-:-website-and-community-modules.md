@@ -1,4 +1,6 @@
-# 1. \"Corporate\" and \"Community\" modules
+# 1. \"Corporate website\" and \"Community\" modules
+
+## 1.1. \"Corporate website\"
 
 The site is designed for dynamic management of all elements.
 
@@ -15,11 +17,13 @@ The management of the members of the organization allows basic
 management of the members of an association. Similarly, the event module
 allows basic management of events, meetings, etc.
 
+## 1.2. \Cimmunity\" module
+
 The \"workspaces\" module combines several modules. File paths often
 need to take into account 2 parameters (e.g.: user_id and workspace_id)
 to avoid breaks in display and navigation logic. The module is a basic
 and unpretentious version of modules that are offered in large
-applications such AS office365 or googleworkspace. But over the years
+applications such AS office 365 or googleworkspace. But over the years
 these applications have become increasingly rich in features and are
 sometimes oversized for small work communities.
 
@@ -27,15 +31,15 @@ The emphasis has been placed on ergonomics: joining or leaving a
 workgroup is done with one click (join_0.sql, quit_0.sql). The creator
 of a workgroup becomes its coordinator and is the only one who can
 create a meeting, but he can also designate another or several
-participants AS co-coordinators, they will THEN also be able to create
+participants as co-coordinators, they will then also be able to create
 meetings. The coordinator can decide to close the workgroup. This is
 equivalent to changing its status to \"archived\" but this does not
-DELETE it. Only supervisors will be able to permanently DELETE a
+delete it. Only supervisors will be able to permanently delete a
 workspace.
 
 The introduction of \"community\" modules in COOP contributes to the
 desire to have all the tools at hand AS part of project management. We
 often see a dispersion of team work between a project management
 application, a messaging application, a group management application,
-etc. But it is difficult to compete with dedicated applications and
-therefore COOP modules remain very simple or even simplistic.
+etc. But it is difficult to compete with dedicated applications and,
+therefore, COOP modules remain very simple or even simplistic.
