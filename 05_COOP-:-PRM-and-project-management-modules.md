@@ -170,6 +170,8 @@ will be recalculated via a recursive CTE.
 The work package schedule is visualized via the "chart" component in the
 form of a GANTT graph.
 
+Custom components have been added so it is possible to click on a bar in the wokpackage and worksequence timeline charts to jump from the chart to the edit form. To make it work a link should be added in /e_project_stats/stat_project_timeline_display_4.sql and in /var/www/sqlpage/e_project_workpackage_stats/stat_workpackage_timeline_display_4.sql and choose "chart1" and "chart2" as component. The custom handlebars have been added in the template folder in the sqlpage folder : /var/www/sqlpage/sqlpage/templates/chart1.handlebars.
+
 If you wish to mark milestones in the project\'s progress, you can
 create one-day work packages which will enable you to visualize these
 milestones in the calendar.
