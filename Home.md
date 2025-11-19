@@ -15,4 +15,4 @@ I am not an IT pro so I choose [SQLPage](https://sql-page.com/) to develop COOP.
 
 COOP can be used as a template, a draft to develop more complex apps around project management, or as a set of examples to discover SQLpage.
 
-COOP was developed with SQLpage 0.35.2, postgresql 16, linux mint 22.1. Development tools : VSCodium, DBeaver-CE, Pandoc, Retex (*all free and open source apps, thanks to all developers !*)
+COOP was developed with SQLpage 0.39.1, postgresql 16, linux mint 22.2. Development tools : VSCodium, DBeaver-CE, Pandoc, Retex (*all free and open source apps, thanks to all developers !*)
