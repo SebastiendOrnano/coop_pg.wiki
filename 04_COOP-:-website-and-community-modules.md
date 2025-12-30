@@ -18,7 +18,7 @@ The news module is set up on a 3 months display parameter.
 
 The \"workspaces\" module combines several modules. The module is a basic
 and unpretentious version of modules that are offered in large
-applications such AS office 365 or googleworkspace. But over the years
+applications such as office 365 or googleworkspace. But over the years
 these applications have become increasingly rich in features and are
 sometimes oversized for small work communities.
 
