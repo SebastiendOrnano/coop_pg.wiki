@@ -250,7 +250,7 @@ and display tables without providing any additional information.
 To enter participants in a project, it is therefore necessary to have
 created them upstream in the prm1, prm2 or prm3 tables, as appropriate.
 
-**expenses**: the follow up of expenses is done at the workpackage level. It is a basic recording module. The date of the invoice is the reference date of the expense.
+**Expenses**: the follow up of expenses is done at the workpackage level. It is a basic recording module. The date of the invoice is the reference date of the expense.
 
 **Carbon footprint**: Carbon footprints are now required for new
 buildings, and will be increasingly used in the future. Calculating the
