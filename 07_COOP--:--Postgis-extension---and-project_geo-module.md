@@ -1,9 +1,11 @@
 With the SQLpage ["map" component](https://sql-page.com/component.sql?component=map), it is possible to visualize geo data directly in a website. You have just to create a table with a longitude and latitude field. But, in a building project, you have to deal with plots of land where buildings  are located. It means that you have to input a series of coordinates. The best way to input the data is to create first a geojson file and to upload it in the COOP database. To achieve this, you have to create a PostGIS extension so you database can store geo data objects such as points, linestrings, polygons. And if you want to export data from you base, the fastest way is to use a PostGIS function to create a geojson file. The project_geo module in COOP allows a user to import-export and visualize geo data.
 
-# 1. Importing geo data
+# 1. Creating geo data
 
 **Step 1 :** 
 Draw the polygon in [umap](https://umap.openstreetmap.fr/fr/). Then right click on the polygon -> copy as GeoJson to produce MyPolygon.geojson
+
+# 2. Create an extension postgis in the database
 
 **Step 2 :** 
 Create an extension postgis in postgresql and a table "project_geo" with a postgis polygon_geometry column (depending of the properties of the geojson file, it is often necessary to create more colummns such as posta code or project_id, building_id if you wante to create links between a plot of land and e building ora preoject)
@@ -21,9 +23,10 @@ CREATE TABLE IF NOT EXISTS project_geo (
 );
 
 ```
+# 3. Importing geo data
 
 **Step 3 :** 
-create polygons_form.sql 
+create a form to upload the geojson file 
 
 ```sql
 select 
@@ -59,22 +62,6 @@ insert_data AS (
     FROM file_content
     RETURNING geo_id)
 
-```
-**Step 5 :** 
-create project_map.sql
-```sql
-SELECT 
-    'map'                                                AS component,
-    'Land plots map'                                     AS title,
-    16                                                   AS zoom,
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' AS tile_source;
-SELECT 
-    polygon_title                       AS title,
-    'blue'                              AS color,
-    'Land plot localisation'            AS description,
-    ST_AsGeoJSON(geo_geom)            AS geojson
-    FROM project_geo
-    WHERE geo_id=$geo_id::INTEGER;
 ```
 
 Here below a variant of **Step 4** to process geojson file where 'type' = 'FeatureCollection'. It involves a CTE to process of features and create a row per feature in the database. This example is based on the french [land registry](https://cadastre.data.gouv.fr/datasets). You have to adapt the properties depending on structure of the source file and the columns of your table. For this example, the columns are : geo_id (serial4), geo_title, geo_geom (geometry), geo_description, geo_postal_code, geo_code_land_registry, geo_last_updated, created_at, updated_at.
@@ -140,10 +127,33 @@ insert_data AS (
     RETURNING geo_id
 );
 
-
-
-# 1. Importing geo data
 ```
+
+# 4. Visuallization of geo data
+
+**Step 5 :** 
+create project_map.sql
+```sql
+SELECT 
+    'map'                                                AS component,
+    'Land plots map'                                     AS title,
+    16                                                   AS zoom,
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' AS tile_source;
+SELECT 
+    polygon_title                       AS title,
+    'blue'                              AS color,
+    'Land plot localisation'            AS description,
+    ST_AsGeoJSON(geo_geom)            AS geojson
+    FROM project_geo
+    WHERE geo_id=$geo_id::INTEGER;
+```
+
+
+
+
+```
+# 5. Exporting geo data
+
 **Step 6 :** Export of geo data
 
 Exporting geo data from a PostGIS database is very easy with two components of SQLpage [http_header](https://sql-page.com/component.sql?component=http%5Fheader) and [json](https://sql-page.com/component.sql?component=json) :+1: 
