@@ -1,5 +1,6 @@
 With the SQLpage ["map" component](https://sql-page.com/component.sql?component=map), it is possible to visualize geo data directly in a website. You have just to create a table with a longitude and latitude field. But, in a building project, you have to deal with plots of land where buildings  are located. It means that you have to input a series of coordinates. The best way to input the data is to create first a geojson file and to upload it in the COOP database. To achieve this, you have to create a PostGIS extension so you database can store geo data objects such as points, linestrings, polygons. And if you want to export data from you base, the fastest way is to use a PostGIS function to create a geojson file. The project_geo module in COOP allows a user to import-export and visualize geo data.
 
+# 1. Importing geo data
 
 **Step 1 :** 
 Draw the polygon in [umap](https://umap.openstreetmap.fr/fr/). Then right click on the polygon -> copy as GeoJson to produce MyPolygon.geojson
@@ -139,6 +140,9 @@ insert_data AS (
     RETURNING geo_id
 );
 
+
+
+# 1. Importing geo data
 ```
 **Step 6 :** Export of geo data
 
