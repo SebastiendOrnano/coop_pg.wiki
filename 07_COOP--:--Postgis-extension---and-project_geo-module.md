@@ -1,27 +1,28 @@
-testI wanted to add a land plot module in my app [COOP](https://github.com/SebastiendOrnano/coop_pg/wiki) to visualize the limits of the plot where a building is located. That means a map showing a polygon. But the PostGIS example in the SQLpage doc shows only  how to work with points. I thought it will be difficult (_at least, for me, as I am new to PostGIS and still a beginner with SQL_) to introduce the data of polygons. But no. I am truly impressed by the duo SQLpage + PostGIS. It is amazing what you can do, easily, when working with spatial data when combining those two !
+With the SQLpage ["map" component](https://sql-page.com/component.sql?component=map), it is possible to visualize geo data directly in a website. You have just to create a table with a longitude and latitude field. But, in a building project, you have to deal with plots of land where buildings  are located. It means that you have to input a series of coordinates. The best way to input the data is to create first a geojson file and to upload it in the COOP database. To achieve this, you have to create a PostGIS extension so you database can store geo data objects such as points, linestrings, polygons. And if you want to export data from you base, the fastest way is to use a PostGIS function to create a geojson file. The project_geo module in COOP allows a user to import-export and visualize geo data.
+
 
 **Step 1 :** 
-I draw the polygon in [umap](https://umap.openstreetmap.fr/fr/). Then right click on the polygon -> copy as GeoJson to produce MyPolygon.geojson
+Draw the polygon in [umap](https://umap.openstreetmap.fr/fr/). Then right click on the polygon -> copy as GeoJson to produce MyPolygon.geojson
 
 **Step 2 :** 
-Create an extension postgis in postgresql and a table "polygons"
+Create an extension postgis in postgresql and a table "project_geo" with a postgis polygon_geometry column (depending of the properties of the geojson file, it is often necessary to create more colummns such as posta code or project_id, building_id if you wante to create links between a plot of land and e building ora preoject)
+
 ```sql
 
 CREATE EXTENSION  IF NOT EXISTS postgis;
 
--- Create a table with a postgis polygon_geometry column
-CREATE TABLE IF NOT EXISTS polygons (
-    polygon_id serial primary key NOT NULL,
-    polygon_title text NOT NULL,
-    polygon_geom geometry NULL,
-    polygon_description text NULL,
+CREATE TABLE IF NOT EXISTS project_geo (
+    geo_id serial primary key NOT NULL,
+    geo_title text NOT NULL,
+    geo_geom geometry NULL,
+    geo_description text NULL,
     created_at timestamp without time zone NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 ```
 
 **Step 3 :** 
-create polygons_form.sql _(I used the example of csv file upload from the SQLpage doc about the form component. I thought first that the file upload was limited to csv file but as far it is a text file with a structure, you can work with any type of file. I tested with a GeoJson file, but the process could , probably, be adapted to other formats such as KML, GPSX..._)
+create polygons_form.sql 
 
 ```sql
 select 
@@ -39,24 +40,27 @@ select
 
 ```
 **Step 4 :** 
-create geojson_upload.sql (_this example works with a simple geojson polygon file. It should be possible to code a more sophisticate process to deal with multiple polygons or to extract data from KML or GPSX files_)
+create geojson_upload.sql (_this example works with a simple geojson polygon file. (see a variant to upload and process 'collection" type geojson files)
 ```sql
 WITH file_content AS (
     SELECT 
-        sqlpage.read_file_as_text(sqlpage.uploaded_file_path('geojson_input'))::jsonb AS geojson
+        sqlpage.read_file_as_text(sqlpage.uploaded_file_path('geo_data_input'))::jsonb AS geojson
 ),
-INSERT_data AS (
-    INSERT INTO polygonss (polygon_title, polygon_geom)
+insert_data AS (
+    INSERT INTO project_geo (project_id,geo_title, geo_description, geo_status,  geo_geom, created_at)
     SELECT
-        COALESCE(geojson->'properties'->>'name', 'Polygon with no name'),
-        ST_Force3D(ST_SetSRID(ST_GeomFromGeoJSON(geojson->>'geometry'), 4326))
+        $project_id::INTEGER,
+        COALESCE(geojson->'properties'->>'name', 'Parcelle sans nom'),
+        COALESCE(geojson->'properties'->>'description', '---'),
+        'active',
+        ST_Force3D(ST_SetSRID(ST_GeomFromGeoJSON(geojson->>'geometry'), 4326)),
+        CURRENT_TIMESTAMP
     FROM file_content
-    RETURNING polygon_id
-);
+    RETURNING geo_id)
 
 ```
 **Step 5 :** 
-create polygon_map.sql
+create project_map.sql
 ```sql
 SELECT 
     'map'                                                AS component,
@@ -67,14 +71,12 @@ SELECT
     polygon_title                       AS title,
     'blue'                              AS color,
     'Land plot localisation'            AS description,
-    ST_AsGeoJSON(polygon_geom)          AS geojson
-    FROM polygons
-    WHERE polygon_id=$polygon_id::INTEGER;
+    ST_AsGeoJSON(geo_geom)            AS geojson
+    FROM project_geo
+    WHERE geo_id=$geo_id::INTEGER;
 ```
 
-
-
-Here below a variant of **Step 4** to process geojson file where 'type' = 'FeatureCollection'. It involves a CTE to process of features and create a row per feature in the database. This example is based on the french [land registry](https://cadastre.data.gouv.fr/datasets). You have to adapt the properties depending of structure of the source file and the columns of your table. For this example, the columns are : plot_id (serial4), plot_title, plot_geom (geometry), plot_description, plot_postal_code, plot_code_land_registry, plot_last_updated, created_at, updated_at.
+Here below a variant of **Step 4** to process geojson file where 'type' = 'FeatureCollection'. It involves a CTE to process of features and create a row per feature in the database. This example is based on the french [land registry](https://cadastre.data.gouv.fr/datasets). You have to adapt the properties depending on structure of the source file and the columns of your table. For this example, the columns are : geo_id (serial4), geo_title, geo_geom (geometry), geo_description, geo_postal_code, geo_code_land_registry, geo_last_updated, created_at, updated_at.
 
 There is, in France, now a large choice of open data geo sources such as the land registry but also thematic maps from [ANCT](https://www.data.gouv.fr/datasets/quartiers-prioritaires-de-la-politique-de-la-ville-qpv) or [ADEME](https://data.ademe.fr/).
 
@@ -107,34 +109,92 @@ extracted_features AS (
 ),
 
 insert_data AS (
-    INSERT INTO project_plots (plot_code_land_registry, plot_postal_code, plot_title, plot_description, plot_geom, plot_last_updated)
+    INSERT INTO project_geo (geo_code_land_registry, geo_postal_code, geo_title, geo_description, geo_geom, geo_last_updated)
     SELECT
-        COALESCE((properties->>'id'),'00000')::TEXT as plot_code_land_registry,
-        COALESCE((properties->>'commune'),'00000') as plot_postal_code,
+        COALESCE((properties->>'id'),'00000')::TEXT as geo_code_land_registry,
+        COALESCE((properties->>'commune'),'00000') as geo_postal_code,
         COALESCE(
             (properties->>'commune') || ' - ' || (properties->>'id'),
             properties->>'id',
             'Parcelle sans informations'
-        ) AS plot_title,
+        ) AS geo_title,
         CONCAT_WS(
             ' / ',
             'Section: ' || COALESCE(properties->>'section', 'NC'),
             'Contenance: ' || COALESCE(properties->>'contenance', '0') || ' m²',
             'Commune: ' || COALESCE(properties->>'commune', 'NC'),
             'Dernière mise à jour: ' || COALESCE(properties->>'updated', 'NC')
-        ) AS plot_description,
+        ) AS geo_description,
         ST_SetSRID(
             ST_GeomFromGeoJSON(geometry),
             4326
-        ) AS plot_geom,
-        COALESCE((properties->>'updated'),'1970-01-01')::DATE as plot_last_updated
+        ) AS geo_geom,
+        COALESCE((properties->>'updated'),'1970-01-01')::DATE as geo_last_updated
     FROM extracted_features
     WHERE NOT EXISTS (
         SELECT 1
-        FROM project_plots
-        WHERE plot_code_land_registry = extracted_features.plot_id_from_file 
+        FROM project_geo
+        WHERE geo_code_land_registry = extracted_features.geo_id_from_file 
     )
-    RETURNING plot_id
+    RETURNING geo_id
 );
 
+```
+**Step 6 :** Export of geo data
+
+Exporting geo data from a PostGIS database is very easy with two components of SQLpage [http_header](https://sql-page.com/component.sql?component=http%5Fheader) and [json](https://sql-page.com/component.sql?component=json) :+1: 
+
+```
+SELECT
+    'http_header' AS component,
+    format('attachment; filename="geo_id_%s.geojson"', $geo_id) AS "Content-Disposition";
+
+SELECT
+    'json' AS component,
+    ST_AsGeoJSON(pp.*)::jsonb AS contents
+FROM project_geo pp
+WHERE pp.geo_id=$geo_id::NTEGER;
+
+/*
+-- to select only few properties
+
+SELECT
+    'json' AS component,
+    (
+      SELECT json_build_object(
+        'type', 'Feature',
+        'geometry', ST_AsGeoJSON(geo_geom)::jsonb,
+        'properties', jsonb_build_object(
+          'geo_id', geo_id,
+          'project_id', project_id,
+          'geo_title', geo_title,
+          'geo_description', geo_description,
+          'building_id', building_id,
+          'geo_code_postal', geo_code_postal,
+          'geo_code_land_registry', geo_code_land_registry,
+          'geo_code_insee', geo_code_insee
+        )
+      )
+      FROM project_geo
+      WHERE geo_id=$geo_id::NTEGER
+    ) AS contents;
+
+*/
+```
+To export a set of geo data to create a "FeatureCollection" type of geojson, you have just to adapt the query.
+```
+SELECT
+    'http_header' AS component,
+    format('attachment; filename="project_id_%s.geojson"', $project_id) AS "Content-Disposition";
+
+-- to select alls columns as properties
+
+SELECT
+   'json' AS component,
+  jsonb_build_object(
+    'type', 'FeatureCollection',
+    'features', jsonb_agg(ST_AsGeoJSON(pp.*)::jsonb)
+  )::text AS contents
+FROM project_geo pp
+WHERE pp.project_id = $project_id::integer;
 ```
