@@ -1,13 +1,13 @@
 With the SQLpage ["map" component](https://sql-page.com/component.sql?component=map), it is possible to visualize geo data directly in a website. You have just to create a table with a longitude and latitude field. But, in a building project, you have to deal with plots of land where buildings  are located. It means that you have to input a series of coordinates. The best way to input the data is to create first a geojson file and to upload it in the COOP database. To achieve this, you have to create a PostGIS extension so you database can store geo data objects such as points, linestrings, polygons. And if you want to export data from you base, the fastest way is to use a PostGIS function to create a geojson file. The project_geo module in COOP allows a user to import-export and visualize geo data.
 
-# 1. Creating geo data
+_Warning : when you re working with geo data, you have to choose  SIRD (projection system). As the most easy way to create geojson data is to work with OpenStreetMap, the SIRD is 4326 ; and when importing data, you have to take care of the order of the longitude and latitude which should be as [long1,lat1] (some app are based on [lat1,long1]!)_
 
-**Step 1 :** 
+# Step 1. Creating geo data
+
 Draw the polygon in [umap](https://umap.openstreetmap.fr/fr/). Then right click on the polygon -> copy as GeoJson to produce MyPolygon.geojson
 
-# 2. Create an extension postgis in the database
+# Step 2. Create an extension postgis in the database
 
-**Step 2 :** 
 Create an extension postgis in postgresql and a table "project_geo" with a postgis polygon_geometry column (depending of the properties of the geojson file, it is often necessary to create more colummns such as posta code or project_id, building_id if you wante to create links between a plot of land and e building ora preoject)
 
 ```sql
@@ -23,9 +23,9 @@ CREATE TABLE IF NOT EXISTS project_geo (
 );
 
 ```
-# 3. Importing geo data
+# Step 3. Importing geo data
 
-**Step 3 :** 
+**3.1 :** 
 create a form to upload the geojson file 
 
 ```sql
@@ -43,7 +43,7 @@ select
     TRUE                          AS required;
 
 ```
-**Step 4 :** 
+**Step3.2 :** 
 create geojson_upload.sql (_this example works with a simple geojson polygon file. (see a variant to upload and process 'collection" type geojson files)
 ```sql
 WITH file_content AS (
@@ -129,10 +129,8 @@ insert_data AS (
 
 ```
 
-# 4. Visuallization of geo data
+# Step 4. Visualization of geo data
 
-**Step 5 :** 
-create project_map.sql
 ```sql
 SELECT 
     'map'                                                AS component,
@@ -146,15 +144,12 @@ SELECT
     ST_AsGeoJSON(geo_geom)            AS geojson
     FROM project_geo
     WHERE geo_id=$geo_id::INTEGER;
-```
-
-
-
 
 ```
-# 5. Exporting geo data
 
-**Step 6 :** Export of geo data
+# Step 5. Exporting geo data
+
+**5.1:** Export of geo data (simple feature geojson)
 
 Exporting geo data from a PostGIS database is very easy with two components of SQLpage [http_header](https://sql-page.com/component.sql?component=http%5Fheader) and [json](https://sql-page.com/component.sql?component=json) :+1: 
 
@@ -195,7 +190,8 @@ SELECT
 
 */
 ```
-To export a set of geo data to create a "FeatureCollection" type of geojson, you have just to adapt the query.
+**5.2:** Export of geo data ("FeatureCollection" type geojson)
+
 ```
 SELECT
     'http_header' AS component,
