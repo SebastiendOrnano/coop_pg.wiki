@@ -4,6 +4,9 @@
 COOP is the result of a personal project around the  monitoring of building rehabilitation projects in mix mode involving professionals and private individuals. These projects are monitored and coordinated by a network of independent associations. This explains the name of the app and the section devoted to collaborative
 work. 
 
+
+
+
 COOP is a 3 in 1 modular app combining a website, teams workspaces and building rehab projects management. COOP is a multilevel user app : admin, supervisor, editor, viewer, public, with a possibility of group permissions at each level. 
 
   * The project management module allows to monitor  project schedule through gantt charts, team composition, workhours, expenses, wastes, carbon footprint, meetings schedules, pictures gallery and documents. It includes also a geo module to manipulate and visualize geographical objects . The module include also a supervisor dashboard with various stats. 
